@@ -1,0 +1,130 @@
+{
+  "Как в Windows": [
+    "Use Windows language",
+    "跟随 Windows"
+  ],
+  "Недопустимый символ в пути.": [
+    "Invalid character in the path.",
+    "路径包含无效字符。"
+  ],
+  "Нужны права администратора": [
+    "Administrator access required",
+    "需要管理员权限"
+  ],
+  "Отчёт": [
+    "Report",
+    "报告"
+  ],
+  "Результат": [
+    "Result",
+    "结果"
+  ],
+  "Сменить тему": [
+    "Switch theme",
+    "切换主题"
+  ],
+  "Язык": [
+    "Language",
+    "语言"
+  ],
+  "Обновить": [
+    "Rescan",
+    "重新扫描"
+  ],
+  "Перезапустить": [
+    "Reopen as administrator",
+    "以管理员身份重新打开"
+  ],
+  "Рабочие наборы приложений": [
+    "App working sets",
+    "应用工作集"
+  ],
+  "Загрузки Центра обновления": [
+    "Windows Update downloads",
+    "Windows 更新下载"
+  ],
+  "Загрузки обновлений Edge": [
+    "Microsoft Edge update downloads",
+    "Microsoft Edge 更新下载"
+  ],
+  "Выбираются отдельно": [
+    "Select separately",
+    "单独选择"
+  ],
+  "Мастер Windows завершил работу. Подробности в журнале.": [
+    "Windows cleanup finished. See the report for details.",
+    "Windows 清理已完成。请查看报告。"
+  ],
+  "Вручную": [
+    "Manual selection",
+    "手动选择"
+  ],
+  "Очистить ·": [
+    "Clean up ·",
+    "清理 ·"
+  ],
+  "Очистка": [
+    "Cleanup",
+    "清理"
+  ],
+  "Весь кэш и временные файлы": [
+    "All caches and temporary files",
+    "全部缓存和临时文件"
+  ],
+  "Занято ·": [
+    "In use ·",
+    "正在使用 ·"
+  ],
+  "Занято файлов ·": [
+    "Files in use ·",
+    "正在使用的文件 ·"
+  ],
+  "Кэш и временные файлы": [
+    "Caches and temporary files",
+    "缓存和临时文件"
+  ],
+  "Очищены доступные файлы": [
+    "Cleaned categories",
+    "已清理的类别"
+  ],
+  "Проверяем остаток…": [
+    "Checking remaining files…",
+    "正在检查剩余文件…"
+  ],
+  "В корзину": [
+    "Move to bin",
+    "移至回收站"
+  ],
+  "«Очистить» удалит выбранные файлы на всех дисках без корзины. Windows может запросить права администратора. Объём этих файлов не входит в подсчёт кэша.": [
+    "Clean up permanently deletes the selected Windows files on all drives. Windows may request administrator access. These files are counted separately from app caches.",
+    "“清理”会永久删除所有驱动器中选定的 Windows 文件。Windows 可能会请求管理员权限。这些文件不计入应用缓存总量。"
+  ],
+  "Добавить к выбору доступный кэш без архивов, пакетов и обновлений. Ваши отметки сохранятся.": [
+    "Add common caches. Archives, packages and updates stay unchecked unless you select them separately.",
+    "添加常用缓存。除非单独选择，否则不包括归档、软件包和更新。"
+  ],
+  "Занятые файлы исключены из очистки и общего размера. Поиск меняет только вид списка.": [
+    "Files in use are excluded from cleanup and the total size. Filtering only changes what you see.",
+    "使用中的文件不会被清理，也不计入总大小。筛选仅改变显示内容。"
+  ],
+  "Отметить или снять выбор со всех доступных категорий кэша. Раздел «Вручную» сохраняет свой выбор.": [
+    "Toggle all ordinary caches. This leaves manual selections unchanged.",
+    "切换所有普通缓存，不更改手动选择。"
+  ],
+  "Выполняется:": [
+    "Running",
+    "正在执行"
+  ],
+  "Ищем кэш и временные файлы…": [
+    "Looking for caches and temporary files…",
+    "正在查找缓存和临时文件…"
+  ],
+  "Только .tmp и .temp старше семи дней.": [
+    "Only .tmp and .temp files older than seven days.",
+    "仅限超过七天的 .tmp 和 .temp 文件。"
+  ],
+  "Загрузки старше 7 дней. Нужны права администратора.": [
+    "Update files older than 7 days. Requires administrator access.",
+    "超过 7 天的更新文件。需要管理员权限。"
+  ]
+}

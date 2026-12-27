@@ -1,0 +1,237 @@
+{
+  "Use Windows language": [
+    "Windows-Sprache verwenden",
+    "Langue de Windows",
+    "Idioma de Windows"
+  ],
+  "Invalid character in the path.": [
+    "Ungültiges Zeichen im Pfad.",
+    "Caractère non valide dans le chemin.",
+    "Carácter no válido en la ruta."
+  ],
+  "Administrator access required": [
+    "Administratorrechte erforderlich",
+    "Droits d’administrateur requis",
+    "Se requieren permisos de administrador"
+  ],
+  "Report": [
+    "Bericht",
+    "Rapport",
+    "Informe"
+  ],
+  "Result": [
+    "Ergebnis",
+    "Résultat",
+    "Resultado"
+  ],
+  "Switch theme": [
+    "Design wechseln",
+    "Changer de thème",
+    "Cambiar tema"
+  ],
+  "Language": [
+    "Sprache",
+    "Langue",
+    "Idioma"
+  ],
+  "Rescan": [
+    "Erneut prüfen",
+    "Analyser à nouveau",
+    "Volver a analizar"
+  ],
+  "Reopen as administrator": [
+    "Als Administrator öffnen",
+    "Rouvrir en tant qu’administrateur",
+    "Abrir como administrador"
+  ],
+  "App working sets": [
+    "Arbeitssätze der Apps",
+    "Mémoire active des applications",
+    "Memoria activa de las aplicaciones"
+  ],
+  "Windows Update downloads": [
+    "Windows Update-Downloads",
+    "Téléchargements Windows Update",
+    "Descargas de Windows Update"
+  ],
+  "Microsoft Edge update downloads": [
+    "Microsoft Edge-Updates",
+    "Mises à jour de Microsoft Edge",
+    "Actualizaciones de Microsoft Edge"
+  ],
+  "Select separately": [
+    "Einzeln auswählen",
+    "Sélection séparée",
+    "Seleccionar por separado"
+  ],
+  "Windows cleanup finished. See the report for details.": [
+    "Windows-Bereinigung abgeschlossen. Details im Bericht.",
+    "Nettoyage Windows terminé. Consultez le rapport.",
+    "Limpieza de Windows finalizada. Consulta el informe."
+  ],
+  "Click’n’Clean will compare every file with the signed installer. Any mismatch stops this cleanup.": [
+    "Click’n’Clean vergleicht jede Datei mit dem signierten Installationspaket. Bei einer Abweichung wird die Bereinigung abgebrochen.",
+    "Click’n’Clean comparera chaque fichier au programme d’installation signé. Le nettoyage s’arrêtera à la moindre différence.",
+    "Click’n’Clean comparará cada archivo con el instalador firmado. Si hay diferencias, se cancelará la limpieza."
+  ],
+  "Click’n’Clean will reopen as administrator and scan again. Select the categories again and confirm cleanup.": [
+    "Click’n’Clean startet mit Administratorrechten neu und prüft die Dateien erneut. Wählen Sie die Kategorien erneut aus und bestätigen Sie die Bereinigung.",
+    "Click’n’Clean va se rouvrir en tant qu’administrateur et relancer l’analyse. Sélectionnez à nouveau les catégories et confirmez le nettoyage.",
+    "Click’n’Clean se volverá a abrir como administrador e iniciará otro análisis. Vuelve a seleccionar las categorías y confirma la limpieza."
+  ],
+  "Results from this session": [
+    "Ergebnisse dieser Sitzung",
+    "Résultats de cette session",
+    "Resultados de esta sesión"
+  ],
+  "Manual selection": [
+    "Manuell auswählen",
+    "Sélection manuelle",
+    "Selección manual"
+  ],
+  "Clean up": [
+    "Bereinigen",
+    "Nettoyer",
+    "Limpiar"
+  ],
+  "Clean up ·": [
+    "Bereinigen ·",
+    "Nettoyer ·",
+    "Limpiar ·"
+  ],
+  "All caches and temporary files": [
+    "Alle Caches und temporären Dateien",
+    "Tous les caches et fichiers temporaires",
+    "Todas las cachés y los archivos temporales"
+  ],
+  "In use ·": [
+    "In Verwendung ·",
+    "En cours d’utilisation ·",
+    "En uso ·"
+  ],
+  "Files in use ·": [
+    "Verwendete Dateien ·",
+    "Fichiers utilisés ·",
+    "Archivos en uso ·"
+  ],
+  "Caches and temporary files": [
+    "Caches und temporäre Dateien",
+    "Caches et fichiers temporaires",
+    "Cachés y archivos temporales"
+  ],
+  "Cleaned categories": [
+    "Bereinigt",
+    "Catégories nettoyées",
+    "Categorías limpiadas"
+  ],
+  "Checking remaining files…": [
+    "Verbleibende Dateien werden geprüft…",
+    "Vérification des fichiers restants…",
+    "Comprobando archivos restantes…"
+  ],
+  "Clean up permanently deletes the selected Windows files on all drives. Windows may request administrator access. These files are counted separately from app caches.": [
+    "Die ausgewählten Windows-Dateien werden auf allen Laufwerken dauerhaft gelöscht. Möglicherweise sind Administratorrechte erforderlich. Diese Dateien zählen nicht zum App-Cache.",
+    "Le nettoyage supprime définitivement les fichiers Windows sélectionnés sur tous les disques. Des droits d’administrateur peuvent être requis. Ces fichiers sont comptés à part.",
+    "Se eliminarán definitivamente los archivos de Windows seleccionados en todas las unidades. Windows puede solicitar permisos de administrador. Estos archivos se cuentan por separado."
+  ],
+  "Add common caches. Archives, packages and updates stay unchecked unless you select them separately.": [
+    "Übliche Caches hinzufügen. Archive, Pakete und Updates wählen Sie einzeln aus.",
+    "Ajoute les caches courants. Sélectionnez séparément les archives, les paquets et les mises à jour.",
+    "Añade las cachés habituales. Selecciona por separado los archivos comprimidos, los paquetes y las actualizaciones."
+  ],
+  "Files in use are excluded from cleanup and the total size. Filtering only changes what you see.": [
+    "Verwendete Dateien werden weder gelöscht noch mitgezählt. Der Filter ändert nur die Ansicht.",
+    "Les fichiers en cours d’utilisation sont exclus du nettoyage et du total. Le filtre modifie uniquement l’affichage.",
+    "Los archivos en uso se excluyen de la limpieza y del tamaño total. El filtro solo cambia la vista."
+  ],
+  "Toggle all ordinary caches. This leaves manual selections unchanged.": [
+    "Alle üblichen Caches auswählen oder abwählen. Die manuelle Auswahl bleibt erhalten.",
+    "Coche ou décoche tous les caches courants. Les choix manuels sont conservés.",
+    "Marca o desmarca las cachés habituales. Se conservan las selecciones manuales."
+  ],
+  "Running": [
+    "In Bearbeitung",
+    "En cours",
+    "En curso"
+  ],
+  "Looking for caches and temporary files…": [
+    "Caches und temporäre Dateien werden gesucht…",
+    "Recherche des caches et des fichiers temporaires…",
+    "Buscando cachés y archivos temporales…"
+  ],
+  "Only .tmp and .temp files older than seven days.": [
+    "Nur .tmp- und .temp-Dateien, die älter als sieben Tage sind.",
+    "Uniquement les fichiers .tmp et .temp de plus de sept jours.",
+    "Solo archivos .tmp y .temp de más de siete días."
+  ],
+  "Update files older than 7 days. Requires administrator access.": [
+    "Updatedateien, die älter als 7 Tage sind. Administratorrechte erforderlich.",
+    "Fichiers de mise à jour de plus de 7 jours. Droits d’administrateur requis.",
+    "Archivos de actualización de más de 7 días. Se requieren permisos de administrador."
+  ],
+  "Review files before moving them to the Recycle Bin. Subfolders stay in place.": [
+    "Prüfen Sie die Dateien, bevor Sie sie in den Papierkorb verschieben. Unterordner bleiben erhalten.",
+    "Vérifiez les fichiers avant de les déplacer vers la Corbeille. Les sous-dossiers restent en place.",
+    "Revisa los archivos antes de moverlos a la papelera. Las subcarpetas se conservan."
+  ],
+  "Cache files are deleted immediately. Downloads and the Recycle Bin require separate selection and review.": [
+    "Caches werden sofort gelöscht. Downloads und Papierkorb müssen Sie separat auswählen und bestätigen.",
+    "Les caches sont supprimés immédiatement. Les téléchargements et la Corbeille nécessitent une confirmation séparée.",
+    "Las cachés se eliminan inmediatamente. Selecciona y confirma por separado las descargas y la papelera."
+  ],
+  "DirectX, NVIDIA, and AMD shaders older than a day. Games may recompile them on launch.": [
+    "DirectX-, NVIDIA- und AMD-Shader, die älter als ein Tag sind. Spiele können sie beim Start neu kompilieren.",
+    "Shaders DirectX, NVIDIA et AMD de plus d’un jour. Les jeux peuvent les recompiler au démarrage.",
+    "Sombreadores de DirectX, NVIDIA y AMD de más de un día. Los juegos pueden volver a compilarlos al iniciarse."
+  ],
+  "Intel, NVIDIA and AMD driver caches older than a day. Games may recompile shaders at launch.": [
+    "Treiber-Caches von Intel, NVIDIA und AMD, die älter als ein Tag sind. Spiele können die Shader beim Start neu kompilieren.",
+    "Caches des pilotes Intel, NVIDIA et AMD de plus d’un jour. Les jeux peuvent recompiler les shaders au démarrage.",
+    "Cachés de controladores Intel, NVIDIA y AMD de más de un día. Los juegos pueden volver a compilar los sombreadores al iniciarse."
+  ],
+  "System memory dumps": [
+    "Systemspeicherabbilder",
+    "Vidages mémoire du système",
+    "Volcados de memoria del sistema"
+  ],
+  "File Explorer thumbnails": [
+    "Vorschaubilder im Explorer",
+    "Miniatures de l’Explorateur de fichiers",
+    "Miniaturas del Explorador de archivos"
+  ],
+  "Direct3D shaders": [
+    "Direct3D-Shader",
+    "Shaders Direct3D",
+    "Sombreadores de Direct3D"
+  ],
+  "Permission request cancelled.": [
+    "Berechtigungsanfrage abgebrochen.",
+    "Demande d’autorisation annulée.",
+    "Solicitud de permisos cancelada."
+  ],
+  "Report text filter": [
+    "Im Bericht suchen",
+    "Rechercher dans le rapport",
+    "Buscar en el informe"
+  ],
+  "of": [
+    "von",
+    "sur",
+    "de"
+  ],
+  "). Skipped:": [
+    ") · übersprungen",
+    ") · ignorés",
+    ") · omitidos"
+  ],
+  "Old VS Code cache versions": [
+    "Ältere VS Code-Caches",
+    "Anciennes versions du cache de VS Code",
+    "Versiones antiguas de la caché de VS Code"
+  ],
+  "Deleted files:": [
+    "Gelöschte Dateien",
+    "Fichiers supprimés",
+    "Archivos eliminados"
+  ]
+}
