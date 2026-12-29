@@ -4,15 +4,21 @@
 
 **Review Windows caches, choose what to remove, and check the result.**
 
-[Русский](README.ru.md) · [Project](https://github.com/jabrailkhalil/clicknclean) · [Click’n’Win](https://github.com/jabrailkhalil/clicknwin) · [Code and artwork](THIRD_PARTY.md)
+[Русский](README.ru.md) · [Project](https://github.com/jabrailkhalil/clicknclean) · [cliknwin](https://github.com/jabrailkhalil/clicknwin) · [Code and artwork](THIRD_PARTY.md)
 
-Click’n’Clean brings the cleanup page from Click’n’Win into a single Windows executable. It uses the same WPF controls, cache rules, file checks and review dialogs. Run it on its own, without the main suite, a background service or a separate installer.
+Click’n’Clean brings the cleanup page from cliknwin into a single Windows executable. It uses the same WPF controls, cache rules, file checks and review dialogs. Run it on its own, without the main suite, a background service or a separate installer.
 
 <p align="center">
   <img src="docs/cleanup.png" width="650" alt="Click’n’Clean showing two selected cache categories. Downloads and crash dumps are unchecked.">
 </p>
 
 *The screenshot uses a small test profile. The categories and sizes on your PC will depend on the files found.*
+
+## Windows download
+
+For [v0.1.0](https://github.com/jabrailkhalil/clicknclean/releases/tag/v0.1.0), download `ClickNClean-windows-x64.zip` and `ClickNClean-windows-x64.zip.sha256`. Compare the output of `Get-FileHash .\ClickNClean-windows-x64.zip -Algorithm SHA256` with the checksum in the second file. If they match, extract the archive and open `clicknclean.exe`.
+
+The Windows preview workflow uses a temporary self-signed Authenticode certificate. Windows may show an unknown publisher warning. **Do not install the certificate or add it to a trust store.** A self-signed signature does not establish a trusted publisher.
 
 ## Build and run
 
@@ -36,6 +42,8 @@ You can copy `clicknclean.exe` to another supported Windows PC. The executable c
 5. **Read the report.** Click’n’Clean scans again and lists what was removed, skipped or still in use. **Report** retains up to 40 entries in memory until you close the app. You can filter the text or copy it.
 
 Press **Stop** or **Esc** during a cache job to request cancellation. An operation already in progress may finish. Files removed earlier in the job stay removed.
+
+**Find additional caches** is optional. It checks for cache directories in local app profiles. Review each extra category and select it manually. Only files older than seven days are eligible. The app forgets those selections on the next scan.
 
 ## What gets counted
 
@@ -77,7 +85,7 @@ The [test suite](Source/Checks) uses newly created fixtures, including a simulat
 
 ## Maintain the shared source
 
-The files under [Source/Shared](Source/Shared) are included for standalone builds. To refresh them, use a local checkout of [Click’n’Win](https://github.com/jabrailkhalil/clicknwin). Replace the example path with the location of its `Source` directory.
+The files under [Source/Shared](Source/Shared) are included for standalone builds. To refresh them, use a local checkout of [cliknwin](https://github.com/jabrailkhalil/clicknwin). Replace the example path with the location of its `Source` directory.
 
 ```powershell
 .\Source\sync.ps1 -From 'C:\src\clicknwin\Source'
