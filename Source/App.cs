@@ -36,6 +36,9 @@ namespace Clicknwin {
     }
 
     internal static partial class Platform {
+        internal static class Windows {
+            internal static readonly bool IsWindows11=Environment.OSVersion.Version.Build>=22000;
+        }
         internal static readonly string Win=Environment.GetFolderPath(Environment.SpecialFolder.Windows);
         internal static readonly string SystemDir=Environment.SystemDirectory;
         internal const string Personalize=@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";

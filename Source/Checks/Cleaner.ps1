@@ -126,6 +126,82 @@ try{
         if(!(Field $status Fresh) -or $status.GetType().GetProperty('Done',$inst).GetValue($status)){throw 'False complete'}
         'PASS only original unmodified candidates removed, post-scan new roots and files reported'
     }finally{$lock.Dispose()}
+    $result.GetType().GetMethod('Verify',$inst).Invoke($result,(,$recheck.Invoke($map['temp'],$null)))
+    if((Field $result Excluded) -or (Field $result Locked) -or ![IO.File]::Exists($held)){throw 'Stale lock reported after refresh'}
+    $empty=[Array]::CreateInstance($cache,0)
+    if($cache.GetMethod('Refresh',$flags).Invoke($null,(,$empty)).Length){throw 'Empty refresh escaped its scope'}
+    'PASS released files stay on disk and no longer count as locked, empty snapshots stay empty'
+    # Hold a single real file until the timed progress callback cancels the run.
+    # Duplicate only the in-memory reference to reach the 180 ms reporting interval.
+    $row=$recheck.Invoke($map['temp'],$null)
+    $samples=$cache.GetField('Files',$inst).GetValue($row)
+    $entry=$samples | Where-Object {$_.Path -eq $held}
+    if(!$entry){throw 'Missing cancellation fixture'}
+    $samples.Clear();$samples.Add($entry)
+    for($i=0;$i -lt 19;$i++){$samples.AddRange($samples)}
+    $stop=[Threading.CancellationTokenSource]::new()
+    $guard=[IO.File]::Open($held,'Open','Read','None')
+    try{
+        $cancel=[Action[int]]{param($count) $stop.Cancel();$guard.Dispose()}
+        $r=$cache.GetMethod('Execute',$inst).Invoke($row,@($stop.Token,$cancel))
+        if(!$stop.IsCancellationRequested -or !(Field $r Cancelled) -or (Field $r Removed) -or (Field $r Bytes) -or ![IO.File]::Exists($held)){throw 'Progress cancellation did not protect the newly unlocked file'}
+        'PASS cancellation from progress leaves the newly unlocked file intact'
+    }finally{$guard.Dispose();$stop.Dispose()}
+    # One wide subtree exercises the shared Temp traversal. Check the first
+    # published snapshot, not only the final state of the returned objects.
+    $wide=[IO.Path]::Combine($tree,'Wide','Local')
+    $regular=@()
+    $extra=@()
+    foreach($n in 1..40){
+        $regular+=Fixture "Wide\Local\Temp\parent\$n\old.temp"
+        $extra+=Fixture "Wide\Local\Temp\parent\$n\setup-old.log"
+        [void](Fixture "Wide\Local\Temp\parent\$n\keep.log")
+    }
+    [void](Fixture 'Wide\Local\Temp\new.tmp' -Recent)
+    [void](Fixture 'Wide\Local\Temp\new.cache' -Recent)
+    $flat=@(foreach($n in 1..315){Fixture "Wide\Local\D3DSCache\item-$n.bin"})
+    [void](Fixture 'Wide\Local\D3DSCache\recent.bin' -Recent)
+    $seen=[Collections.Generic.List[string]]::new()
+    $collect=$cache.GetMethod('Collect',$flags)
+    $onReady=$collect.GetParameters()[4].ParameterType
+    $publish={
+        param($item)
+        $id=Field $item Id
+        if($seen.Contains($id)){throw 'Category published twice'}
+        $seen.Add($id)
+        if($id -in 'temp','temp-extra'){
+            if((Field $item TooRecent) -ne 8){throw 'Recent bytes crossed categories'}
+            if($id -eq 'temp'){Expect-Files $item $regular}else{Expect-Files $item $extra}
+        }
+    } -as $onReady
+    $scanning=[Collections.Generic.List[string]]::new()
+    $starting=[Action[string]]{param($title) $scanning.Add($title)}
+    $found=$collect.Invoke($null,@($wide,$roaming,$ct,$null,$publish,$starting))
+    if($seen.Count -ne $found.Length -or !$seen.Contains('temp-extra') -or !$seen.Contains('temp') -or $seen[0] -ne 'shader'){throw 'Partial scan order or missing results'}
+    if($scanning.Count -ne ($found.Length-1) -or [string]::IsNullOrWhiteSpace($scanning[0])){throw 'Missing current category'}
+    foreach($item in $found){
+        $id=Field $item Id
+        if($id -eq 'shader'){Expect-Files $item $flat}
+        if($id -eq 'temp'){Expect-Files ($recheck.Invoke($item,$null)) $regular}
+        if($id -eq 'temp-extra'){Expect-Files ($recheck.Invoke($item,$null)) $extra}
+    }
+    $stop=[Threading.CancellationTokenSource]::new()
+    try{
+        $seen.Clear()
+        $cancelScan={param($item) $seen.Add((Field $item Id));$stop.Cancel()} -as $onReady
+        try{[void]$collect.Invoke($null,@($wide,$roaming,$stop.Token,$null,$cancelScan,$null));throw 'Scan ignored cancellation'}
+        catch{if($_.Exception.GetBaseException() -isnot [OperationCanceledException]){throw}}
+        if($seen.Count -ne 1){throw 'Published a stale category'}
+    }finally{$stop.Dispose()}
+    $stop=[Threading.CancellationTokenSource]::new()
+    try{
+        $seen.Clear()
+        $cancelPair={param($item) $id=Field $item Id;$seen.Add($id);if($id -eq 'temp'){$stop.Cancel()}} -as $onReady
+        try{[void]$collect.Invoke($null,@($wide,$roaming,$stop.Token,$null,$cancelPair,$null));throw 'Paired scan ignored cancellation'}
+        catch{if($_.Exception.GetBaseException() -isnot [OperationCanceledException]){throw}}
+        if(!$seen.Contains('temp') -or $seen.Contains('temp-extra')){throw 'Published the second Temp category after cancellation'}
+    }finally{$stop.Dispose()}
+    'PASS incremental cache results, cancellation, flat file batches, wide Temp tree with disjoint categories and single-category recheck'
 }finally{
     if([IO.Path]::GetDirectoryName($tree) -eq [IO.Path]::GetTempPath().TrimEnd('\') -and [IO.Path]::GetFileName($tree) -match '^cnw-clean-[a-f0-9]{32}$'){
         foreach($p in $files){if($p.StartsWith($tree+'\',[StringComparison]::OrdinalIgnoreCase)){[IO.File]::Delete($p)}}

@@ -17,7 +17,9 @@ namespace Clicknwin {
             // Downloads are a reviewed subset. The bin may legitimately contain
             // files just moved there by the same run.
             if(current.Personal)return;
-            Excluded=Math.Max(Excluded,Math.Max(0,current.Locked.Count-Locked));
+            // The verification snapshot supersedes older lock counts.
+            Locked=Math.Min(Locked,current.Locked.Count);
+            Excluded=current.Locked.Count-Locked;
             Fresh=Left==0&&current.Files.Count>0;
         }
         internal string Summary {get{
@@ -154,7 +156,7 @@ namespace Clicknwin {
             var mirrors=new[]{"metadata","metadata-full","metadata-full-filtered"}
                 .Select(child=>Path.Combine(local,@"pnpm-cache\v11",child)).ToArray();
             var pnpm=new CacheSweep("packages-pnpm","pnpm · "+L.S("Метаданные пакетов","Package metadata","软件包元数据"),
-                L.S("Метаданные pnpm 11 старше 7 дней. Для следующей установки может понадобиться интернет.","pnpm 11 metadata older than 7 days. The next install may need internet access.","超过 7 天的 pnpm 11 元数据。下次安装可能需要联网。"),"\uE943","pnpm,node"){
+                L.T("pnpm хранит сведения о доступных версиях библиотек. Удалятся записи старше 7 дней. При следующей установке pnpm запросит их по сети."),"\uE943","pnpm,node"){
                 Days=7,Manual=true,Filter=f=>{
                     if(!Extension(f,".jsonl")||f.Directory==null)return false;
                     var parent=f.Directory;

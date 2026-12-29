@@ -27,9 +27,7 @@ namespace Clicknwin {
         }
         internal static CacheSweep DriverCopies(NvidiaCleanup package){
             var item=new CacheSweep(NvidiaCleanup.Id,L.S("Распакованный драйвер NVIDIA","Extracted NVIDIA driver","已解压的 NVIDIA 驱动程序")+" "+package.Version,
-                L.S("Только копии из установщика. EXE останется на диске. Для отката через NVIDIA App может понадобиться интернет.",
-                    "Only extracted copies. The installer stays on disk. Rollback in NVIDIA App may require internet access.",
-                    "仅删除解压的副本，保留安装程序。通过 NVIDIA App 回滚可能需要联网。"),
+                L.T("После установки остались распакованные файлы. Сам драйвер и установщик сохранятся. Чтобы вернуть старую версию, может понадобиться интернет."),
                     "\uE7F4",NvidiaCleanup.Processes){Manual=true,Nvidia=package};
             item.Files.AddRange(package.Payload.Files);
             item.Size=package.Payload.Bytes;item.Busy=item.Running();

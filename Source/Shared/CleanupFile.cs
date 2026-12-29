@@ -5,7 +5,8 @@ using System.Text;
 using Microsoft.Win32.SafeHandles;
 
 namespace Clicknwin {
-    // All three cleanup paths use the same snapshot. No content is read or hashed.
+    // Original cleanup paths use metadata only. Discovered Simple Cache
+    // entries also require the format marker on this exact validated handle.
     internal partial class TempFile {
         internal DateTime Created;
         uint volume;
@@ -71,6 +72,7 @@ namespace Clicknwin {
                 if(h.IsInvalid)return Failure();
                 var result=Validate(h,capture);
                 if(result!=Probe.Ready)return result;
+                if(SimpleCache&&(!MatchesPath(h,Path)||!HasCacheHeader(h)))return Probe.Protected;
                 if(remove&&!SetPending(h,true))return Failure();
             }
             return remove&&File.Exists(Path)?Probe.Changed:Probe.Ready;

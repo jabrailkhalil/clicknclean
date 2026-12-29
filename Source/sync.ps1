@@ -39,10 +39,12 @@ function Source-File([string]$name,[string]$text){
     $files[$name]=[regex]::Replace($text.TrimEnd(),'[ \t]+(?=\n)','')+[char]10
 }
 # The executable has no project reference or dependency on Click’n’Win.
-foreach($name in 'CacheSweep.cs','CacheExclusions.cs','ExtraCaches.cs','CleanupFile.cs','PersonalCleanup.cs','BinSnapshot.cs','NvidiaCleanup.cs','NvidiaVerification.cs','RuntimeInstaller.cs','Choices.cs','WindowsCleanup.cs','MemoryPage.cs','Language.cs'){
+foreach($name in 'CacheSweep.cs','CacheExclusions.cs','ExtraCaches.cs','SmartCache.cs','CleanupFile.cs','PersonalCleanup.cs','BinSnapshot.cs','NvidiaCleanup.cs','NvidiaVerification.cs','RuntimeInstaller.cs','Choices.cs','WindowsCleanup.cs','MemoryPage.cs','Language.cs','WindowFrame.cs'){
     Source-File $name (Read-Source $name)
 }
 $endClass="    }$([char]10)}"
+# Keep the bounded cache reader selection without importing the disk explorer.
+Source-File 'SpaceReaders.cs' ((Part 'SpaceNative.cs' '' '        sealed class DirectoryBuffer')+$endClass)
 Source-File 'Scan.cs' ((Part 'Utilities.cs' '' '    internal class PowerPlan')+
     (Part 'Utilities.cs' '    internal static class LockOwners' '        internal static List<Tuple<string,int,long>> Windows(')+
     (Part 'Utilities.cs' '        static Info[] Owners(' '    internal static class ContextMenu')+'}')
@@ -55,6 +57,8 @@ Source-File 'Overview.cs' ((Part 'Overview.cs' '' '        static void Metric')+
 Source-File 'CleanupReview.cs' ((Read-Source 'CleanupReview.cs').Replace("Click’n’Win","Click’n’Clean"))
 # Retain the detail dialogs and cancelable jobs. Omit links into other tools, such as drive compression.
 $page=Read-Source 'CleanerPage.cs'
+$page=Replace-Once $page '&&page=="clean";' ';'
+$page=Replace-Once $page 'if(page=="clean"&&inspectionError==null)' 'if(inspectionError==null)'
 $page=Replace-Once $page 'availableUpdates=null;caches=null;installed=null;startups=null;driverEntries=null;pc=null;packageNames=null;' 'caches=null;'
 $page=Replace-Once $page 'page=="clean"?ActivityArt.Create(true):page=="drivers"?ActivityArt.Search():page=="tray"?ActivityArt.Updates():ActivityArt.Create(false)' 'ActivityArt.Cleaning()'
 $page=Replace-Once $page 'ActivityArt.Create(true)' 'ActivityArt.Cleaning()'
@@ -120,7 +124,7 @@ foreach($name in 'messages.json','europe.json'){
     $lines=foreach($k in $picked.Keys){'  '+$serializer.Serialize($k)+': '+$serializer.Serialize($picked[$k])}
     Source-File $name ('{'+[char]10+($lines -join (','+[char]10))+[char]10+'}')
 }
-$tests=@('Cleaner.ps1','BinSnapshot.ps1','Nvidia.ps1','ProtectedPaths.ps1')
+$tests=@('Cleaner.ps1','SmartCache.ps1','BinSnapshot.ps1','Nvidia.ps1','ProtectedPaths.ps1')
 foreach($name in $tests){
     $relative='Checks\'+$name
     Source-File $relative (Read-Source $relative)

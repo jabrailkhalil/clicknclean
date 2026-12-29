@@ -14,6 +14,41 @@ using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 
 namespace Clicknwin {
+    // Per process, never persisted. A portable copy can move between Windows releases.
+    internal sealed class WindowsProfile {
+        internal readonly int Build,Revision;
+        internal WindowsProfile(int build,int revision){Build=build;Revision=Math.Max(0,revision);}
+        internal bool IsWindows10 {get{return Build>=10240&&Build<22000;}}
+        internal bool IsWindows11 {get{return Build>=22000;}}
+        internal bool XamlTaskbar {get{return Build>=22621;}}
+        internal bool UseGlass(bool requested){return requested&&XamlTaskbar;}
+        bool AtLeast(int build,int revision){return Build>build||Build==build&&Revision>=revision;}
+
+        internal bool Supports(string id,int minimum=0){
+            // Explorer's classic and XAML taskbars acquired these settings separately.
+            switch(id){
+                case "taskbar-small":return IsWindows10||AtLeast(26100,4484);
+                case "endtask":case "hide-gallery":return AtLeast(22621,2361);
+                case "taskbar-separate":return IsWindows10||AtLeast(22621,2361);
+                case "seconds":return IsWindows10&&Build>=14393||AtLeast(22621,1778);
+                default:return Build>=minimum;
+            }
+        }
+        internal static WindowsProfile Detect(){
+            // ProductName can still say Windows 10 after an upgrade to Windows 11.
+            int build=Environment.OSVersion.Version.Build,revision=0,value;
+            try{
+                using(var info=Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion")){
+                    if(info!=null){
+                        if(Int32.TryParse(Convert.ToString(info.GetValue("CurrentBuildNumber")),out value)&&value>=10240)build=value;
+                        Int32.TryParse(Convert.ToString(info.GetValue("UBR")),out revision);
+                    }
+                }
+            }catch(System.Security.SecurityException){}catch(UnauthorizedAccessException){}catch(IOException){}
+            return new WindowsProfile(build,revision);
+        }
+    }
+
     internal static partial class Platform {
         internal static string SystemExe(string name) { return Path.Combine(SystemDir,name); }
         internal static string Quote(string value) {

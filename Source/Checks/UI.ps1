@@ -153,6 +153,7 @@ try{
     [Threading.SynchronizationContext]::SetSynchronizationContext([Windows.Threading.DispatcherSynchronizationContext]::new($window.Dispatcher))
     Set-Samples $true
     $window.Show();Pump
+    if((Control 'cache-discovery').IsChecked -ne $false){throw 'Additional discovery must start disabled'}
     if((Read-Field 'inspection') -or (Control 'cache-clean').IsEnabled -or (Control 'report').IsEnabled){throw 'Unexpected action at startup'}
     Check-Review
     foreach($language in 'ru','en','de','fr','es','zh'){
@@ -167,6 +168,7 @@ try{
             Save-View $window.Content ($language+'-'+$mode)
             if(!(Control 'cache-all').IsEnabled -or (Control 'cache-clean').IsEnabled){throw 'Unsafe selection'}
             Click-Control 'cache-recommended'
+            if((Control 'cache-discovery').IsChecked -ne $false){throw 'Recommended jumped into opt-in discovery'}
             if(!(Control 'cache-temp').IsChecked -or !(Control 'cache-shader').IsChecked -or (Control 'cache-downloads').IsChecked -or (Control 'cache-dumps').IsChecked){throw 'Preset scope'}
             $right=(Control 'cache-clean').TranslatePoint([Windows.Point]::new((Control 'cache-clean').ActualWidth,0),$window.Content).X
             if($right -gt $window.Content.ActualWidth-18){throw ('Toolbar overflow in '+$language)}
